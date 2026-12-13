@@ -14,7 +14,7 @@ English | [简体中文](./README.md)
 ### Clock
 - 25 MHz HSE crystal ×1, 32.768 kHz LSE crystal ×1
 
-### Storage (optional)
+### External Storage (optional, not included)
 - W25Q128 external QSPI Flash ×1
 
 ### Buttons & LEDs
@@ -30,7 +30,7 @@ English | [简体中文](./README.md)
 - RTC backup battery header ×1
 - Debug/serial headers (SWD + USART1)
 
-## 2. Board-Level Pin Map (PinMap.md)
+## 2. Board-Level Pin Map (pinmap.md)
 
 | Function | Pin | Notes |
 |------|------|------|
@@ -52,8 +52,8 @@ English | [简体中文](./README.md)
 | `SDK/` | Software Development Kit |
 | `SDK/Examples/` | Peripheral driver examples (27 peripheral categories, 91 standalone peripheral driver examples) |
 | `SDK/Applications/` | Standalone applications (DCMI2LCD_OV5640_OV2640 / ExtMem_XIP / FatFs / FreeRTOS / QSPI_FLASH / SD+FATFS / SPI_LCD / USB_Device) |
-| `SDK/hello_world/` | USART1 serial transmit/receive |
-| `PinMap.md` | Board-level pin map |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) |
+| `pinmap.md` | Board-level pin map |
 | `README.md` / `README_EN.md` | This document (Chinese / English) |
 
 ## 4. Examples Library (27 categories / 91 standalone peripheral driver examples)
@@ -62,13 +62,13 @@ English | [简体中文](./README.md)
 |------|----------|
 | ADC | ADC_AnalogWatchdog |
 | ADC | ADC_DAC_Interconnect |
-| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DifferentialMode |
+| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DualModeInterleaved |
 | ADC | ADC_InternalChannelConversion |
 | ADC | ADC_OverSampler |
-| ADC | ADC_RegularConversion_Polling |
 | ADC | ADC_Regular_injected_groups |
+| ADC | ADC_RegularConversion_Polling |
 | CEC | CEC_DataExchange |
 | COMP | COMP_AnalogWatchdog |
 | COMP | COMP_Interrupt |
@@ -80,10 +80,10 @@ English | [简体中文](./README.md)
 | DAC | DAC_DualConversion |
 | DAC | DAC_SignalsGeneration |
 | DAC | DAC_SimpleConversion |
-| DMA | DMAMUX_RequestGen |
-| DMA | DMAMUX_SYNC |
 | DMA | DMA_FIFOMode |
 | DMA | DMA_FLASHToRAM |
+| DMA | DMAMUX_RequestGen |
+| DMA | DMAMUX_SYNC |
 | FDCAN | FDCAN_Classic_Frame_Networking |
 | FDCAN | FDCAN_Clock_calibration |
 | FDCAN | FDCAN_Com_IT |
@@ -104,9 +104,9 @@ English | [简体中文](./README.md)
 | I2C | I2C_WakeUpFromStop |
 | IWDG | IWDG_WindowMode |
 | LPTIM | LPTIM_Encoder |
-| LPTIM | LPTIM_PWMExternalClock |
-| LPTIM | LPTIM_PWM_LSE |
 | LPTIM | LPTIM_PulseCounter |
+| LPTIM | LPTIM_PWM_LSE |
+| LPTIM | LPTIM_PWMExternalClock |
 | LPTIM | LPTIM_Timeout |
 | MDMA | MDMA_GPDMA_Triggering |
 | MDMA | MDMA_LinkedList |
@@ -119,9 +119,9 @@ English | [简体中文](./README.md)
 | PWR | PWR_STOP_RTC |
 | QSPI | QSPI_MemoryMapped |
 | QSPI | QSPI_MemoryMappedDual |
-| QSPI | QSPI_ReadWriteDual_DMA |
 | QSPI | QSPI_ReadWrite_DMA |
 | QSPI | QSPI_ReadWrite_IT |
+| QSPI | QSPI_ReadWriteDual_DMA |
 | RCC | RCC_ClockConfig |
 | RNG | RNG_MultiRNG |
 | RTC | RTC_Alarm |
@@ -130,8 +130,8 @@ English | [简体中文](./README.md)
 | SAI | SAI_AudioPlay |
 | SAI | SAI_AudioPlayback |
 | SD | SD_ReadWrite_DMA |
-| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_DMA_HS |
+| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_IT |
 | TIM | TIM_6Steps |
 | TIM | TIM_Asymetric |

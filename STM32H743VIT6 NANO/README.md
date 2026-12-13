@@ -14,7 +14,7 @@
 ### 时钟
 - 25MHz HSE 晶振 ×1，32.768KHz LSE 晶振 ×1
 
-### 存储（选配）
+### 外部存储（选配，不标配）
 - W25Q128 片外 QSPI Flash ×1
 
 ### 按键 & LED
@@ -30,7 +30,7 @@
 - RTC 后备电池接口 ×1
 - 调试/串口排针（SWD + USART1）
 
-## 二、板级引脚映射（PinMap.md）
+## 二、板级引脚映射（pinmap.md）
 
 | 功能 | 引脚 | 说明 |
 |------|------|------|
@@ -52,8 +52,8 @@
 | `SDK/` | 软件开发套件（Software Development Kit） |
 | `SDK/Examples/` | 外设驱动例程（27 个外设分类，91 个独立外设驱动例程） |
 | `SDK/Applications/` | 独立应用（DCMI2LCD_OV5640_OV2640 / ExtMem_XIP / FatFs / FreeRTOS / QSPI_FLASH / SD+FATFS / SPI_LCD / USB_Device） |
-| `SDK/hello_world/` | USART1 串口收发 |
-| `PinMap.md` | 板级引脚定义 |
+| `SDK/hello_world/` | USART1 串口收发（printf 重定向 + 中断回显 + RGB LED 心跳） |
+| `pinmap.md` | 板级引脚定义 |
 | `README.md` / `README_EN.md` | 本说明文档（中文 / 英文） |
 
 ## 四、Examples 例程库（27 类 / 共 91 个独立外设驱动例程）
@@ -62,13 +62,13 @@
 |------|----------|
 | ADC | ADC_AnalogWatchdog |
 | ADC | ADC_DAC_Interconnect |
-| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DifferentialMode |
+| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DualModeInterleaved |
 | ADC | ADC_InternalChannelConversion |
 | ADC | ADC_OverSampler |
-| ADC | ADC_RegularConversion_Polling |
 | ADC | ADC_Regular_injected_groups |
+| ADC | ADC_RegularConversion_Polling |
 | CEC | CEC_DataExchange |
 | COMP | COMP_AnalogWatchdog |
 | COMP | COMP_Interrupt |
@@ -80,10 +80,10 @@
 | DAC | DAC_DualConversion |
 | DAC | DAC_SignalsGeneration |
 | DAC | DAC_SimpleConversion |
-| DMA | DMAMUX_RequestGen |
-| DMA | DMAMUX_SYNC |
 | DMA | DMA_FIFOMode |
 | DMA | DMA_FLASHToRAM |
+| DMA | DMAMUX_RequestGen |
+| DMA | DMAMUX_SYNC |
 | FDCAN | FDCAN_Classic_Frame_Networking |
 | FDCAN | FDCAN_Clock_calibration |
 | FDCAN | FDCAN_Com_IT |
@@ -104,9 +104,9 @@
 | I2C | I2C_WakeUpFromStop |
 | IWDG | IWDG_WindowMode |
 | LPTIM | LPTIM_Encoder |
-| LPTIM | LPTIM_PWMExternalClock |
-| LPTIM | LPTIM_PWM_LSE |
 | LPTIM | LPTIM_PulseCounter |
+| LPTIM | LPTIM_PWM_LSE |
+| LPTIM | LPTIM_PWMExternalClock |
 | LPTIM | LPTIM_Timeout |
 | MDMA | MDMA_GPDMA_Triggering |
 | MDMA | MDMA_LinkedList |
@@ -119,9 +119,9 @@
 | PWR | PWR_STOP_RTC |
 | QSPI | QSPI_MemoryMapped |
 | QSPI | QSPI_MemoryMappedDual |
-| QSPI | QSPI_ReadWriteDual_DMA |
 | QSPI | QSPI_ReadWrite_DMA |
 | QSPI | QSPI_ReadWrite_IT |
+| QSPI | QSPI_ReadWriteDual_DMA |
 | RCC | RCC_ClockConfig |
 | RNG | RNG_MultiRNG |
 | RTC | RTC_Alarm |
@@ -130,8 +130,8 @@
 | SAI | SAI_AudioPlay |
 | SAI | SAI_AudioPlayback |
 | SD | SD_ReadWrite_DMA |
-| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_DMA_HS |
+| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_IT |
 | TIM | TIM_6Steps |
 | TIM | TIM_Asymetric |

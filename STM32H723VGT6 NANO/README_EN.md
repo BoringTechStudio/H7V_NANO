@@ -14,7 +14,7 @@ English | [简体中文](./README.md)
 ### Clock
 - 25 MHz HSE crystal ×1, 32.768 kHz LSE crystal ×1
 
-### Storage (optional)
+### External Storage (optional, not included)
 - W25Q128 external QSPI Flash ×1
 
 ### Buttons & LEDs
@@ -52,7 +52,7 @@ English | [简体中文](./README.md)
 | `SDK/` | Software Development Kit |
 | `SDK/Examples/` | Peripheral driver examples (25 peripheral categories, 75 standalone peripheral driver examples) |
 | `SDK/Applications/` | Standalone applications (DCMI2LCD_OV5640_OV2640 / ExtMem_XIP / FatFs / FreeRTOS / LCD / QSPI_FLASH / USB_Device) |
-| `SDK/hello_world/` | USART1 serial transmit/receive |
+| `SDK/hello_world/` | USART1 serial transmit/receive (printf retarget + interrupt echo + RGB LED heartbeat) |
 | `PinMap.md` | Board-level pin map |
 | `README.md` / `README_EN.md` | This document (Chinese / English) |
 
@@ -61,13 +61,13 @@ English | [简体中文](./README.md)
 | Category | Example |
 |------|----------|
 | ADC | ADC_AnalogWatchdog |
-| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DifferentialMode |
+| ADC | ADC_DMA_Transfer |
 | ADC | ADC_DualModeInterleaved |
 | ADC | ADC_InternalChannelConversion |
 | ADC | ADC_OverSampler |
-| ADC | ADC_RegularConversion_Polling |
 | ADC | ADC_Regular_injected_groups |
+| ADC | ADC_RegularConversion_Polling |
 | CEC | CEC_DataExchange |
 | COMP | COMP_AnalogWatchdog |
 | COMP | COMP_Interrupt |
@@ -78,10 +78,10 @@ English | [简体中文](./README.md)
 | CRC | CRC_UserDefinedPolynomial |
 | DAC | DAC_SignalsGeneration |
 | DAC | DAC_SimpleConversion |
-| DMA | DMAMUX_RequestGen |
-| DMA | DMAMUX_SYNC |
 | DMA | DMA_FIFOMode |
 | DMA | DMA_FLASHToRAM |
+| DMA | DMAMUX_RequestGen |
+| DMA | DMAMUX_SYNC |
 | FDCAN | FDCAN_Classic_Frame_Networking |
 | FDCAN | FDCAN_Clock_calibration |
 | FDCAN | FDCAN_Com_IT |
@@ -93,9 +93,9 @@ English | [简体中文](./README.md)
 | I2C | I2C_WakeUpFromStop |
 | IWDG | IWDG_WindowMode |
 | LPTIM | LPTIM_Encoder |
-| LPTIM | LPTIM_PWMExternalClock |
-| LPTIM | LPTIM_PWM_LSE |
 | LPTIM | LPTIM_PulseCounter |
+| LPTIM | LPTIM_PWM_LSE |
+| LPTIM | LPTIM_PWMExternalClock |
 | LPTIM | LPTIM_Timeout |
 | MDMA | MDMA_GPDMA_Triggering |
 | MDMA | MDMA_LinkedList |
@@ -114,8 +114,8 @@ English | [简体中文](./README.md)
 | SAI | SAI_AudioPlay |
 | SAI | SAI_AudioPlayback |
 | SD | SD_ReadWrite_DMA |
-| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_DMA_HS |
+| SD | SD_ReadWrite_DMADoubleBuffer |
 | SD | SD_ReadWrite_IT |
 | TIM | TIM_6Steps |
 | TIM | TIM_Asymetric |
@@ -152,4 +152,3 @@ English | [简体中文](./README.md)
 | `SDK/Applications/USB_Device/` | USB Device: CDC / CustomHID / DFU / HID / HID_LPM | 5 |
 
 > Total projects: Examples **75** + standalone **22** = **97**
-> Every project has been built and produces an `.axf` (75 in `SDK/Examples`, 21 in `SDK/Applications`, 1 in `SDK/hello_world`).
